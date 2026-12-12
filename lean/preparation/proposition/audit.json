@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Any finite vertex set can be relabeled by a finite initial segment. The separate order condition applies after the vertex types are chosen.",
+      "clause": "finite-simple-undirected-graphs",
+      "conclusion": "The target asks for an isomorphism between the graphs on those two types.",
+      "definitions": "A SimpleGraph has a symmetric, irreflexive adjacency relation. A proposition for each pair of vertices encodes a single possible edge.",
+      "dependencies": "Mathlib supplies Fintype and SimpleGraph.",
+      "hypotheses": "The two Fintype instances supply finite vertex sets of independently chosen types.",
+      "nonvacuity": "A path on three vertices and a copy on a differently labeled vertex set meet the domain conditions.",
+      "quantifiers": "The target universally quantifies two vertex types and a graph on each.",
+      "scope_and_credit": "Kelly’s closing paragraph on page 968 extends the question to arbitrary finite graphs with at most one edge per pair and no loops.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is inclusive. On two vertices the edgeless graph and the single-edge graph have identical decks and different edge counts.",
+      "clause": "minimum-order",
+      "conclusion": "The isomorphism assertion applies to every deck-equal pair of order three or larger.",
+      "definitions": "Fintype.card V counts the vertices of the first graph.",
+      "dependencies": "Fintype.card_congr expresses equality of finite cardinalities under an equivalence.",
+      "hypotheses": "The deck witness is an equivalence between V and W. It gives equal cardinalities and transfers the three-vertex lower bound to W.",
+      "nonvacuity": "A graph of order three and a copy satisfy the bound and can be paired by their relabeling.",
+      "quantifiers": "The size bound applies to every first vertex type in the universal statement.",
+      "scope_and_credit": "Kelly states the bound on page 961, and O’Neil states it explicitly in Ulam’s formulation on page 35.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Deleting from a graph of order three leaves two vertices, including any surviving isolated vertices.",
+      "clause": "single-vertex-deletion",
+      "conclusion": "The compared objects are precisely the two vertex-deleted cards.",
+      "definitions": "Inducing on the complement of a singleton retains every other vertex and restricts adjacency to those survivors.",
+      "dependencies": "Mathlib’s SimpleGraph.induce restricts adjacency to the vertex subtype specified by the set.",
+      "hypotheses": "Each paired deletion removes exactly one vertex from its graph. The induced adjacency omits every edge incident to that vertex.",
+      "nonvacuity": "Deleting the middle vertex of a three-vertex path gives two isolated vertices. Deleting an endpoint gives a single edge.",
+      "quantifiers": "The card comparison ranges over every vertex v of G and uses its matched vertex in H.",
+      "scope_and_credit": "Kelly defines this operation in the opening paragraph of page 961, and O’Neil gives the same deletion rule on page 36.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The three-vertex path has two edge cards and one edgeless card. An edge with an isolated vertex has one edge card and two edgeless cards. Their class sets agree and their multiplicities differ.",
+      "clause": "deck-multiplicities",
+      "conclusion": "The existence of this pairing gives equal multiplicities for every isomorphism type.",
+      "definitions": "The occurrences are indexed by deleted vertices. The class of each occurrence is its card’s graph isomorphism type.",
+      "dependencies": "Equiv supplies a bijection on the occurrence index sets. SimpleGraph.Iso compares the type of each pair of cards.",
+      "hypotheses": "The required card isomorphisms make the vertex bijection preserve the class of each card occurrence.",
+      "nonvacuity": "A three-vertex path and a relabeled copy admit a pairing that matches both edge-card occurrences separately.",
+      "quantifiers": "The existential bijection assigns one partner to every deleted vertex and uses each partner once.",
+      "scope_and_credit": "Kelly specifies frequency of type on page 961. McKay’s introduction on page 448 identifies this as the full deck.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If the graphs have different orders, the decks have different total multiplicities and the vertex equivalence cannot exist.",
+      "clause": "equal-decks",
+      "conclusion": "This deck hypothesis is the antecedent of the whole-graph isomorphism conclusion.",
+      "definitions": "Finite occurrence sets of the same class and size can be paired by a bijection, and the classwise bijections join to a vertex equivalence.",
+      "dependencies": "Expanding Hypomorphic in the pinned Formal Conjectures source yields this pairing predicate.",
+      "hypotheses": "Equality of the multisets gives the required pairing. Conversely the pairing and its card isomorphisms imply multiset equality.",
+      "nonvacuity": "A graph isomorphism gives a deck pairing by restricting that isomorphism to each pair of corresponding vertex complements.",
+      "quantifiers": "One vertex equivalence is chosen first. Each vertex then has a possibly different card isomorphism.",
+      "scope_and_credit": "Kelly’s common labeling on page 961 and O’Neil’s indexed graph formulation on page 36 give the same one-to-one matching.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order three, each original edge appears in exactly one card. The resulting edge count determines the graph up to isomorphism.",
+      "clause": "whole-graph-isomorphism",
+      "conclusion": "Nonempty asserts that at least one such whole-graph isomorphism exists. The deck pairing and the whole-graph isomorphism are separately quantified.",
+      "definitions": "SimpleGraph.Iso G H is a bijection of the original vertex sets that preserves and reflects adjacency.",
+      "dependencies": "The notation in the upstream conclusion denotes the same Mathlib SimpleGraph.Iso as the frozen target.",
+      "hypotheses": "The graphs are finite and simple, have order at least three, and have equal vertex decks.",
+      "nonvacuity": "Relabeled copies have equal decks and an isomorphism on all vertices.",
+      "quantifiers": "For every pair that meets the hypotheses, the target asserts the existence of a whole-graph isomorphism.",
+      "scope_and_credit": "Kelly leaves the general question open on page 968. The tree, disconnected, and bounded-order results cited in the record supply only their stated cases.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9a756421da65ff21fe0e66daa6c166c428789a1c9ec49dfd079beee096ff4474",
+  "repository": "lean4human/L4H-20261212-201440-F1AB-KellyUlamGraphReconstructionConjecture",
+  "reviewer_operation": "site-review-gKPwkLXW4Z0fyxgqDhi5SyMMas5MBBJle54DFEgLpPo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "On printed page 968 of his 1957 paper, Kelly asks whether any two finite simple graphs with the same composition of one-vertex-deleted subgraphs must be isomorphic. Page 961 specifies deletion of the vertex and its incident edges, matching the types and their frequencies, and order at least three. O’Neil’s 1970 Sections 2 and 3 locate Ulam’s 1960 question on page 29 and give its graph formulation. Taking pairs at distance one as edges converts those metrics to simple graphs. Conversely a simple graph gives distance one to adjacent vertices and distance two to distinct nonadjacent vertices. This preserves the restrictions and turns metric isometries into graph isomorphisms. At the pinned Formal Conjectures revision 9bc65daced6ad17f08f3fada894af359ce75c38b, Hypomorphic expands to the frozen deck hypothesis and reconstruction_conjecture has the same binders, bound, and conclusion up to their order and notation. The upstream declaration records the general problem as open. A proof of the frozen target would answer Kelly’s question affirmatively, and a pair with equal decks and no whole-graph isomorphism would refute it.",
+  "source_digest": "c943128e860639daede30d05f8fe30e6583fba921054b20c599a7d3d9edfbce1",
+  "target_id": "proposition"
+}
