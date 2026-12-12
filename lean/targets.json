@@ -32,8 +32,8 @@
         "locator": "Kelly, A congruence theorem for trees (1957), printed p. 968, final paragraph beginning “It is natural to wonder”, with the deletion convention and the lower bound in the opening paragraph on p. 961. O’Neil (1970), §§2–3, locates and explains Ulam’s metric version.",
         "path": "README.md",
         "prior_credit": "Kelly and Ulam posed the conjecture. Kelly proved the tree case in 1957 and reported the disconnected case and the disconnected-complement case. Brendan D. McKay’s 2022 exhaustive search verifies the conjecture for graphs with at most thirteen vertices. Eonwoo Yoo and Wentao Li formalized the tree and disconnected cases respectively.",
-        "revision": "97aefbf68ab12d39381078a296abb4004049f720",
-        "sha256": "adcc8ab4952a7bcecf84666b3b184700f12f5750818f77cd6e90626846c4f544"
+        "revision": "e6e24eaf8a06445d02eb8e637cc08149aefba4fc",
+        "sha256": "c943128e860639daede30d05f8fe30e6583fba921054b20c599a7d3d9edfbce1"
       },
       "state": "preparing",
       "target_digest": "65ba9c450941974a7fb9847d00ec721beb7b643fc3be9703d9f3a4c2102f78e0"
