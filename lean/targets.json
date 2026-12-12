@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-201440-F1AB-KellyUlamGraphReconstructionConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "If two finite simple undirected graphs $G$ and $H$, each with at least three vertices, have the same vertex deck, must they be isomorphic?",
+          "title": "Kelly–Ulam Graph Reconstruction Conjecture",
+          "value": "A single proposition fixes exactly what data are available and what uniqueness means. It gives both a proof and a counterexample the same standard, with repeated cards retained and vertex labels discarded."
+        },
+        "zh": {
+          "statement": "设 $G$ 和 $H$ 是两个各有至少三个顶点的有限简单无向图。若它们的删点牌组相同，是否必有 $G\\cong H$？",
+          "title": "凯利–乌拉姆图重构猜想",
+          "value": "形式化把输入和唯一性的含义固定在同一个命题中。牌组保留同构类型的重数，重构只要求原图同构，因此证明和反例可以针对同一目标验证。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Joseph Kelly",
+          "Stanisław M. Ulam"
+        ],
+        "locator": "Kelly, A congruence theorem for trees (1957), printed p. 968, final paragraph beginning “It is natural to wonder”, with the deletion convention and the lower bound in the opening paragraph on p. 961. O’Neil (1970), §§2–3, locates and explains Ulam’s metric version.",
+        "path": "README.md",
+        "prior_credit": "Kelly and Ulam posed the conjecture. Kelly proved the tree case in 1957 and reported the disconnected case and the disconnected-complement case. Brendan D. McKay’s 2022 exhaustive search verifies the conjecture for graphs with at most thirteen vertices. Eonwoo Yoo and Wentao Li formalized the tree and disconnected cases respectively.",
+        "revision": "97aefbf68ab12d39381078a296abb4004049f720",
+        "sha256": "adcc8ab4952a7bcecf84666b3b184700f12f5750818f77cd6e90626846c4f544"
+      },
+      "state": "preparing",
+      "target_digest": "65ba9c450941974a7fb9847d00ec721beb7b643fc3be9703d9f3a4c2102f78e0"
+    }
+  }
 }
