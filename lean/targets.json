@@ -24,6 +24,30 @@
           "value": "形式化把输入和唯一性的含义固定在同一个命题中。牌组保留同构类型的重数，重构只要求原图同构，因此证明和反例可以针对同一目标验证。"
         }
       },
+      "review": {
+        "boundary_cases": "Order three is included. At order two, the single-edge graph and the edgeless graph both yield two singleton cards and have different original edge counts.",
+        "correspondence": {
+          "conclusion": "The existence of a graph isomorphism between the two original graphs is the required uniqueness assertion.",
+          "correspondence": "Equal multiplicities allow a bijection within each class of occurrences. Their union pairs the deleted vertices, and the pairwise card isomorphisms preserve the class of every occurrence in the reverse direction.",
+          "definitions": "A card is the induced graph on the complement of one vertex. A deck counts every deletion once and identifies cards up to adjacency-preserving isomorphism.",
+          "hypotheses": "Both graphs have finite vertex sets and equal vertex decks. The target gives the first graph the lower bound of three vertices. The deck bijection transfers this bound to the second graph.",
+          "reviewer": "site-review-gKPwkLXW4Z0fyxgqDhi5SyMMas5MBBJle54DFEgLpPo",
+          "scope": "The target is the general Kelly–Ulam vertex reconstruction conjecture for finite simple undirected graphs of order at least three. The tree theorem, the disconnected case, and the bounded-order computations cover specific cases.",
+          "source_statement": "Kelly asks in the final paragraph of printed page 968 whether matching compositions of one-vertex-deleted subgraphs force two finite simple graphs to be isomorphic. His opening paragraph on printed page 961 defines vertex deletion and matching frequencies and specifies at least three vertices. O’Neil’s Sections 2 and 3 locate Ulam’s equivalent metric version and state the graph version."
+        },
+        "dependencies": "The definition uses Mathlib’s finite types, simple graphs, induced graphs, type equivalences, and graph isomorphisms. The pinned Formal Conjectures source supplies an independently published statement with the same deck predicate.",
+        "domains": "The vertex types may differ. Every finite vertex set can be relabeled by a finite initial segment of the natural numbers, so the target’s choice of universe covers every finite graph up to relabeling.",
+        "evidence": {
+          "audit_sha256": "151d87f4ca2ff426e586d286bd528db985e99fd8723f6d16f4bf6e8bb56a6790",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9a756421da65ff21fe0e66daa6c166c428789a1c9ec49dfd079beee096ff4474"
+        },
+        "nonvacuity": "A three-vertex path paired with a relabeled copy satisfies the hypotheses by restricting the relabeling after every deletion. The deck includes a repeated single-edge card.",
+        "preparer": "site-publication-e6e24eaf8a06445d02eb8e637cc08149aefba4fc",
+        "reviewer": "site-review-gKPwkLXW4Z0fyxgqDhi5SyMMas5MBBJle54DFEgLpPo",
+        "source_sha256": "c943128e860639daede30d05f8fe30e6583fba921054b20c599a7d3d9edfbce1",
+        "target_digest": "65ba9c450941974a7fb9847d00ec721beb7b643fc3be9703d9f3a4c2102f78e0"
+      },
       "source": {
         "authors": [
           "Paul Joseph Kelly",
@@ -35,7 +59,7 @@
         "revision": "e6e24eaf8a06445d02eb8e637cc08149aefba4fc",
         "sha256": "c943128e860639daede30d05f8fe30e6583fba921054b20c599a7d3d9edfbce1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "65ba9c450941974a7fb9847d00ec721beb7b643fc3be9703d9f3a4c2102f78e0"
     }
   }
