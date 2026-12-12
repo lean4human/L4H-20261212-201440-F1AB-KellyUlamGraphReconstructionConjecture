@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "two finite simple undirected graphs $G$ and $H$",
+      "id": "finite-simple-undirected-graphs",
+      "lean_fragment": "∀ (V W : Type) [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each with at least three vertices",
+      "id": "minimum-order",
+      "lean_fragment": "3 ≤ Fintype.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the card $G-v$ is the subgraph induced by $V(G)\\setminus\\{v\\}$",
+      "id": "single-vertex-deletion",
+      "lean_fragment": "G.induce ({v}ᶜ : Set V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex deck is the multiset of the isomorphism types of these cards, with one occurrence for each deleted vertex.",
+      "id": "deck-multiplicities",
+      "lean_fragment": "(∃ σ : V ≃ W, ∀ v : V,\n      Nonempty (SimpleGraph.Iso (G.induce ({v}ᶜ : Set V)) (H.induce ({σ v}ᶜ : Set W))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus equal decks mean that there is a bijection $\\sigma\\colon V(G)\\to V(H)$ such that $G-v\\cong H-\\sigma(v)$ for every $v\\in V(G)$.",
+      "id": "equal-decks",
+      "lean_fragment": "(∃ σ : V ≃ W, ∀ v : V,\n      Nonempty (SimpleGraph.Iso (G.induce ({v}ᶜ : Set V)) (H.induce ({σ v}ᶜ : Set W)))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "must they be isomorphic?",
+      "id": "whole-graph-isomorphism",
+      "lean_fragment": "Nonempty (SimpleGraph.Iso G H)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e6e24eaf8a06445d02eb8e637cc08149aefba4fc",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement encodes equal decks by pairing each deleted vertex with one deleted vertex of the other graph whose card is isomorphic. It makes the general conjecture precise enough for a proof or a counterexample to be checked against the same statement.",
+      "credit": "The conjecture is credited to Paul Joseph Kelly and Stanisław M. Ulam. Kelly proved the tree case, and Ulam stated an equivalent question about finite metric spaces. Brendan D. McKay verified the conjecture by exhaustive computation from four through thirteen vertices. Eonwoo Yoo and Wentao Li formalized the tree case and the disconnected case, respectively.",
+      "motivation": "Deleting a vertex erases its incident edges and gives one view of the remaining graph. The conjecture asks whether all these unlabeled views, counted with repetitions, determine the original graph up to isomorphism.",
+      "statement": "If two finite simple undirected graphs $G$ and $H$, each with at least three vertices, have the same vertex deck, must they be isomorphic?",
+      "title": "Kelly–Ulam Graph Reconstruction Conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 命题把牌组相同表述为删点位置之间的一一配对，每对删点牌都须同构。对一般猜想的证明或反例都可以针对同一个命题核验。",
+      "credit": "这项猜想归于保罗·约瑟夫·凯利和斯坦尼斯瓦夫·乌拉姆。凯利证明了树的情形，乌拉姆提出了等价的有限度量空间问题。布伦丹·麦凯用穷举计算验证了四至十三个顶点的情形。Eonwoo Yoo 和 Wentao Li 分别形式化了树和非连通图的情形。",
+      "motivation": "删去一个顶点及其关联的边，可以得到原图的一个局部视图。猜想问的是，把这些不带顶点标签的视图全部收集起来，并保留每种视图出现的次数，能否唯一确定原图的同构类型。",
+      "statement": "设 $G$ 和 $H$ 是两个各有至少三个顶点的有限简单无向图。若它们的删点牌组相同，是否必有 $G\\cong H$？",
+      "title": "凯利–乌拉姆图重构猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-201440-F1AB-KellyUlamGraphReconstructionConjecture",
+  "review_scope": {
+    "boundary_cases": "Order three is included. At order two, the single-edge graph and the edgeless graph both yield two singleton cards and have different original edge counts.",
+    "correspondence": {
+      "conclusion": "The existence of a graph isomorphism between the two original graphs is the required uniqueness assertion.",
+      "correspondence": "Equal multiplicities allow a bijection within each class of occurrences. Their union pairs the deleted vertices, and the pairwise card isomorphisms preserve the class of every occurrence in the reverse direction.",
+      "definitions": "A card is the induced graph on the complement of one vertex. A deck counts every deletion once and identifies cards up to adjacency-preserving isomorphism.",
+      "hypotheses": "Both graphs have finite vertex sets and equal vertex decks. The target gives the first graph the lower bound of three vertices. The deck bijection transfers this bound to the second graph.",
+      "reviewer": "site-review-gKPwkLXW4Z0fyxgqDhi5SyMMas5MBBJle54DFEgLpPo",
+      "scope": "The target is the general Kelly–Ulam vertex reconstruction conjecture for finite simple undirected graphs of order at least three. The tree theorem, the disconnected case, and the bounded-order computations cover specific cases.",
+      "source_statement": "Kelly asks in the final paragraph of printed page 968 whether matching compositions of one-vertex-deleted subgraphs force two finite simple graphs to be isomorphic. His opening paragraph on printed page 961 defines vertex deletion and matching frequencies and specifies at least three vertices. O’Neil’s Sections 2 and 3 locate Ulam’s equivalent metric version and state the graph version."
+    },
+    "dependencies": "The definition uses Mathlib’s finite types, simple graphs, induced graphs, type equivalences, and graph isomorphisms. The pinned Formal Conjectures source supplies an independently published statement with the same deck predicate.",
+    "domains": "The vertex types may differ. Every finite vertex set can be relabeled by a finite initial segment of the natural numbers, so the target’s choice of universe covers every finite graph up to relabeling.",
+    "nonvacuity": "A three-vertex path paired with a relabeled copy satisfies the hypotheses by restricting the relabeling after every deletion. The deck includes a repeated single-edge card.",
+    "preparer": "site-publication-e6e24eaf8a06445d02eb8e637cc08149aefba4fc",
+    "reviewer": "site-review-gKPwkLXW4Z0fyxgqDhi5SyMMas5MBBJle54DFEgLpPo",
+    "source_sha256": "c943128e860639daede30d05f8fe30e6583fba921054b20c599a7d3d9edfbce1",
+    "target_digest": "65ba9c450941974a7fb9847d00ec721beb7b643fc3be9703d9f3a4c2102f78e0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Joseph Kelly",
+      "Stanisław M. Ulam"
+    ],
+    "locator": "Kelly, A congruence theorem for trees (1957), printed p. 968, final paragraph beginning “It is natural to wonder”, with the deletion convention and the lower bound in the opening paragraph on p. 961. O’Neil (1970), §§2–3, locates and explains Ulam’s metric version.",
+    "path": "README.md",
+    "prior_credit": "Kelly and Ulam posed the conjecture. Kelly proved the tree case in 1957 and reported the disconnected case and the disconnected-complement case. Brendan D. McKay’s 2022 exhaustive search verifies the conjecture for graphs with at most thirteen vertices. Eonwoo Yoo and Wentao Li formalized the tree and disconnected cases respectively.",
+    "revision": "e6e24eaf8a06445d02eb8e637cc08149aefba4fc",
+    "sha256": "c943128e860639daede30d05f8fe30e6583fba921054b20c599a7d3d9edfbce1"
+  },
+  "source_digest": "c943128e860639daede30d05f8fe30e6583fba921054b20c599a7d3d9edfbce1",
+  "sources": {
+    "README.md": {
+      "sha256": "c943128e860639daede30d05f8fe30e6583fba921054b20c599a7d3d9edfbce1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V W : Type) [Fintype V] [Fintype W] (G : SimpleGraph V) (H : SimpleGraph W),\n    3 ≤ Fintype.card V →\n    (∃ σ : V ≃ W, ∀ v : V,\n      Nonempty (SimpleGraph.Iso (G.induce ({v}ᶜ : Set V)) (H.induce ({σ v}ᶜ : Set W)))) →\n    Nonempty (SimpleGraph.Iso G H)\n",
+    "state": "preparing",
+    "target_digest": "65ba9c450941974a7fb9847d00ec721beb7b643fc3be9703d9f3a4c2102f78e0"
+  },
+  "target_id": "proposition"
+}
